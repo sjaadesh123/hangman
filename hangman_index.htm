@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title> Hangman </title>
+  <style>
+  	button{
+
+  		background-color: lightgreen;
+  		font-size: 30px;
+  	
+  	}
+  	button:hover{
+  		background-color: yellow;
+  	}
+  	h3{
+  		background-color: rosybrown;
+  	}
+  	#head{
+  		background-color: orange;
+  		font-size: 100px;
+  	}
+
+  </style>
+  <script>
+  	let count=0;
+  	
+  	selected="";
+	let fruits = [
+	  "APPLE",
+	  "BANANA",
+	  "ORANGE",
+	  "MANGO",
+	  "GRAPES",
+	  "PINEAPPLE",
+	  "PAPAYA",
+	  "WATERMELON",
+	  "STRAWBERRY",
+	  "GUAVA"
+	];
+	word=fruits[Math.floor(Math.random() * 9)];
+	console.log(word);
+
+
+  	function isword(x){
+  		for(let i=0;i<word.length;i++){
+  			if(word[i]==x){
+  				return true;
+  			}
+  		}
+  		return false;
+  	}
+  	function isselected(x){
+  		for(let i=0;i<selected.length;i++){
+  			if(selected[i]==x){
+  				return true;
+  			}
+  		}
+  		return false;
+
+  	}
+  	function load_func(){
+  		display_str="";
+  		n=word.length;
+  		let flag=0;
+  		for(let i=0;i<n;i++){
+  			if(isselected(word[i])==true){
+               display_str=display_str+word[i];
+  			}else{
+  			  display_str=display_str+"_ ";
+  			  flag=1;
+  		    }
+  			
+  		}
+  		if(flag==0){
+  			alert("congrats on winning the game");
+  			location.reload();
+  		}
+  		document.getElementById("question").innerHTML=display_str;
+  	}
+
+  	function change(x){
+  		if(isword(x)==false){
+  			count++;
+            if(count==6){
+            	alert("you lost the game");
+            	location.reload();
+            }
+  			document.getElementById("man").src="pic"+count+".png";
+  		}else{
+  			selected=selected+x;
+  		}
+  		load_func();
+        
+  	}
+  	  </script>
+ </head>
+  
+ <body onload="load_func()">
+  <center><div id="head"> hangman(fruits) </div></center>
+  <table>
+  <tr>
+  	<td>
+  <img src="pic0.png" id="man">
+  
+</td>
+<td>
+	<h3 id="question"> _ </h3>
+  <table>
+  	<tr>
+       <td> <button onclick="change('A')">A</button></td><td> <button onclick="change('B')">B</button></td> <td> <button onclick="change('C')">C</button></td> <td> <button onclick="change('D')">D</button></td> <td> <button onclick="change('E')">E</button></td> <td> <button onclick="change('F')">F</button></td> <td> <button onclick="change('G')">G</button></td> <td> <button onclick="change('H')">H</button></td> <td> <button onclick="change('I')">I</button></td> <td> <button onclick="change('J')">J</button></td> <td> <button onclick="change('K')">K</button></td>
+       <td> <button onclick="change('L')">L</button></td> <td> <button onclick="change('M')">M</button></td>
+    </tr>
+    <tr>
+       <td> <button onclick="change('N')">N</button></td><td> <button onclick="change('O')">O</button></td> <td> <button onclick="change('P')">P</button></td> <td> <button onclick="change('Q')">Q</button></td> <td> <button onclick="change('R')">R</button></td> <td> <button onclick="change('S')">S</button></td> <td> <button onclick="change('T')">T</button></td> <td> <button onclick="change('U')">U</button></td> <td> <button onclick="change('V')">V</button></td> <td> <button onclick="change('W')">W</button></td> <td> <button onclick="change('X')">X</button></td>
+       <td> <button onclick="change('Y')">Y</button></td> <td> <button onclick="change('Z')">Z</button></td>
+    </tr>
+  </table>
+</td>
+</tr>
+</table>
+
+  
+ </body>
+</html>
